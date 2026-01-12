@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Quizenture Time</title>
+    <style>
+        /* CARTOON / PIXEL STYLE */
+        @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+        body {
+        margin: 0;
+        padding: 0;
+        background-image: url('images/cropped_page2.gif');
+        background-repeat:no-repeat;
+        background-size: 100% 100%;
+        font-family: 'Press Start 2P', sans-serif;
+        height: 100vh;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        }
+
+        .cont{
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            width: 85%;
+            max-width: 380px;
+            background: #F9B233;
+            padding: 25px;
+            border: 4px solid #000;
+            box-shadow: 6px 6px #000;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 18px;
+            text-shadow: 3px 3px #000;
+            margin-bottom: 25px;
+            color: white;
+        }
+
+        input {
+            width: 90%;
+            padding: 12px;
+            margin: 8px 0;
+            border: 3px solid #000;
+            border-radius: 6px;
+            box-shadow: 3px 3px #000;
+            font-family: 'Press Start 2P';
+            font-size: 10px;
+        }
+
+        .btn {
+            background: #B0391B;
+            color: white;
+            padding: 12px 15px;
+            margin-top: 15px;
+            width: 100%;
+            border: 3px solid #000;
+            box-shadow: 4px 4px #000;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            transform: translateY(-4px);
+            transition: 0.15s;
+        }
+
+        .link {
+            margin-top: 15px;
+            display: block;
+            color: #000;
+            text-decoration: none;
+            font-size: 10px;
+        }
+    </style>
+</head>
+<body>
+<div class="cont">
+<div class="container">
+    <h1>LOGIN</h1>
+
+    <input id="username" type="username" placeholder="Username">
+    <input id="password" type="password" placeholder="Password">
+
+    <button class="btn" id="loginBtn">LOG IN</button>
+
+    <a href="signup.html" class="link"> No Account Yet? Sign Up Now!</a>
+</div>
+</div>
+
+<script>
+document.getElementById('loginBtn').addEventListener('click', async function() {
+    let username = document.getElementById('username').value.trim();
+    let password = document.getElementById('password').value.trim();
+
+    if (email === "" || password === "") {
+        alert("Please fill in all fields.");
+        return;
+    }
+
+    try {
+        const response = await fetch("http://localhost:5000/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email, password })
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+            alert("Welcome " + data.username + "!");
+            window.location.href = "dashboard.html";
+        } else {
+            alert(data.error);
+        }
+    } catch (err) {
+        alert("Server error: " + err.message);
+    }
+});
+</script>
+
+</body>
+</html>
